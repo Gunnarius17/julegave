@@ -9,7 +9,7 @@ function show(name) {
   if (late) setTimeout(() => late.classList.add('show'), 2000);
   if (name === 'game') startGame();
   if (name === 'pack') packShown = performance.now();
-  if (name === 'final') { confetti(220); tune([523, 659, 784, 1047, 784, 1047], .14); }
+  if (name === 'final') { confetti(220); playSong(); }
 }
 
 /* ---------- sound (starts on the first tap) ---------- */
@@ -30,7 +30,21 @@ $('mute').onclick = () => {
   muted = !muted;
   $('mute').textContent = muted ? '🔇' : '🔊';
   $('mute').setAttribute('aria-pressed', muted);
+  const f = document.querySelector('#song iframe');
+  if (f) f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: muted ? 'mute' : 'unMute', args: [] }), 'https://www.youtube.com');
 };
+
+/* The song plays through YouTube's own player. If a phone blocks autoplay, the visible player can be tapped. */
+const SONG = 'Syu5rA74u1Q';
+function playSong() {
+  if (document.querySelector('#song iframe')) return;
+  const f = document.createElement('iframe');
+  f.title = 'Background song';
+  f.allow = 'autoplay; encrypted-media';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.src = `https://www.youtube.com/embed/${SONG}?autoplay=1&playsinline=1&loop=1&playlist=${SONG}&enablejsapi=1&mute=${muted ? 1 : 0}&origin=${encodeURIComponent(location.origin)}`;
+  $('song').append(f);
+}
 
 /* ---------- snow and confetti ---------- */
 function fit(c) {
@@ -86,7 +100,7 @@ $('to-game').onclick = () => show('game');
 
 /* ---------- 3: Flappy Adama. You cannot die. ---------- */
 const head = new Image(); head.src = 'head.png';
-const GAME_MS = 5000;
+const GAME_MS = 15000;
 function startGame() {
   const canvas = $('game');
   let y = innerHeight * .45, vy = 0, rot = 0, bonk = 0, started = false, over = false, last = performance.now();
@@ -100,12 +114,14 @@ function startGame() {
       started = true;
       $('game-hint').hidden = true;
       const first = Math.min(innerWidth * .8, innerWidth * .28 + 330);
-      pipes = [0, 1, 2, 3, 4, 5].map(i => newPipe(first + i * 290));
+      const count = Math.ceil((innerWidth + 210 * GAME_MS / 1000) / 290) + 1;
+      pipes = Array.from({ length: count }, (_, i) => newPipe(first + i * 290));
       setTimeout(() => {
         over = true;
         removeEventListener('keydown', onKey);
         canvas.onpointerdown = null;
-        show('pack');
+        // short pause so a leftover game tap cannot press the button
+        setTimeout(() => { $('to-pack').hidden = false; }, 600);
       }, GAME_MS);
     }
     vy = -430; beep(420, .09, 'square', 0, 640);
@@ -154,11 +170,13 @@ function startGame() {
   });
 }
 
+$('to-pack').onclick = () => show('pack');
+
 /* ---------- 4: pack opening ---------- */
 let packShown = 0;
 $('pack').onclick = async () => {
   const pack = $('pack');
-  if (pack.classList.contains('rip') || performance.now() - packShown < 1200) return; // ignore leftover game taps
+  if (pack.classList.contains('rip') || performance.now() - packShown < 400) return; // ignore double taps
   pack.classList.add('rip');
   beep(90, 1.3, 'sawtooth', 0, 700);
   await wait(1300);

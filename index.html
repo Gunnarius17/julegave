@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0d2b22">
 <title>A present for you</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preload" as="image" href="adama.jpg">
 <link rel="preload" as="image" href="head.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -36,6 +36,7 @@
   <section id="s-game" class="screen">
     <canvas id="game" aria-label="Flappy Adama. Tap or press space to fly."></canvas>
     <p id="game-hint">Tap to fly</p>
+    <button class="btn" id="to-pack" hidden>Continue</button>
   </section>
 
   <!-- 4: pack -->
@@ -87,9 +88,8 @@
 
   <!-- 6: delivery -->
   <section id="s-delivery" class="screen">
-    <h1 lang="no">Men først....</h1>
-    <p class="big" lang="no">Ønsker du å betale for leveringskostnadene?</p>
-    <p class="small" lang="no">(Pengene går til fattige barn i Afrika)</p>
+    <h1 lang="no">Ønsker du å betale for leveringskostnadene?</h1>
+    <p class="charity" lang="no">(Pengene går til <strong>fattige barn i Afrika)</strong></p>
     <div class="row" lang="no"><button class="btn nei">Nei</button><button class="btn nei">Nei</button></div>
   </section>
 
@@ -104,12 +104,13 @@
     </div>
     <p id="no-code">Ask Snekker Andersen for your code.</p>
     <p class="small" lang="no">Fra: Snekker Andersen</p>
+    <div id="song"></div>
   </section>
 </main>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
 <button id="mute" aria-label="Mute sound" aria-pressed="false">🔊</button>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
