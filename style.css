@@ -78,9 +78,6 @@ h1{font-size:clamp(28px,7vw,54px);line-height:1.12;max-width:16em;text-wrap:bala
 .charity{font-size:19px}
 
 /* pack */
-.heads{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.heads img{position:absolute;opacity:.5;animation:bob 3.5s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(-14px) rotate(-14deg)}to{transform:translateY(14px) rotate(14deg)}}
 #pack-intro{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
 .pack{position:relative;width:min(48vw,200px,34vh);aspect-ratio:.68;border-radius:8px;color:#5a3d05;background:linear-gradient(115deg,#b98a25,#ffe9a6 35%,#d9a93b 55%,#fff1c0 75%,#b98a25);box-shadow:0 14px 45px #ffd76a66;animation:float 2.2s ease-in-out infinite}
 .pack span{display:block}
@@ -121,4 +118,4 @@ h1{font-size:clamp(28px,7vw,54px);line-height:1.12;max-width:16em;text-wrap:bala
 #song iframe{display:block;width:200px;height:200px;border:0;border-radius:12px}
 
 @media (max-height:480px){.screen{gap:12px;padding:12px 60px}.adama{max-height:48vh}h1{font-size:26px}.gift-wrap{width:44vh}.bc{width:auto;height:92vh}.bc-in{gap:4px;padding:8px 12px;font-size:15px;line-height:1.25}.bc-title{font-size:22px}.bc-sign{font-size:18px}.bc-front span{font-size:80px}}
-@media (prefers-reduced-motion:reduce){.bc-front{animation-duration:.01s}.gift.ready,.julekort,.tag,.bc,.pack,.pack.rip,.beams,.heads img{animation:none}#flash.go{animation:none}}
+@media (prefers-reduced-motion:reduce){.bc-front{animation-duration:.01s}.gift.ready,.julekort,.tag,.bc,.pack,.pack.rip,.beams{animation:none}#flash.go{animation:none}}

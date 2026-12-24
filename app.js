@@ -125,7 +125,7 @@ $('to-game').onclick = () => show('game');
 
 /* ---------- 3: Flappy Adama. You cannot die. ---------- */
 const head = new Image(); head.src = 'head.png';
-const GAME_MS = 15000;
+const GAME_MS = 10000;
 function startGame() {
   const canvas = $('game');
   let y = innerHeight * .45, vy = 0, rot = 0, bonk = 0, started = false, over = false, last = performance.now();
@@ -198,15 +198,6 @@ function startGame() {
 $('to-pack').onclick = () => show('pack');
 
 /* ---------- 4: pack opening ---------- */
-document.querySelectorAll('.heads').forEach(box => {
-  // [left %, top %, width px]
-  [[-4, 3, 120], [70, 9, 105], [-7, 41, 100], [80, 44, 115], [4, 76, 125], [66, 79, 110], [38, 88, 85]].forEach(([l, t, w], i) => {
-    const img = document.createElement('img');
-    img.src = 'head.png'; img.alt = '';
-    img.style.cssText = `left:${l}%;top:${t}%;width:${w}px;animation-delay:-${i * 1.3}s`;
-    box.append(img);
-  });
-});
 let packShown = 0;
 $('pack').onclick = async () => {
   const pack = $('pack');
