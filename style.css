@@ -112,7 +112,6 @@ h1{font-size:clamp(28px,7vw,54px);line-height:1.12;max-width:16em;text-wrap:bala
 /* final */
 #s-final{justify-content:safe center;gap:16px;padding-top:32px;padding-bottom:24px}
 .cover{flex:none;height:max(180px,26vh);aspect-ratio:2/3;border-radius:10px;border:3px solid var(--cream);box-shadow:0 12px 36px #000a;animation:slam .5s cubic-bezier(.2,1.5,.4,1)}
-.psst{flex:none;font-size:18px;font-style:italic;color:var(--gold)}
 #s-final .big{flex:none;max-width:30em}
 .game-title{font:900 clamp(56px,min(17vw,9vh),130px)/1 Arial,sans-serif;color:var(--gold);letter-spacing:-.03em;text-shadow:0 5px 0 #8a5a10}
 #song iframe{display:block;width:200px;height:200px;border:0;border-radius:12px}
