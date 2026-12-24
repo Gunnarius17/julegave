@@ -200,18 +200,3 @@ $('to-neida').onclick = () => { bits = []; beep(300, .7, 'sawtooth', 0, 80); sho
 /* ---------- 5 + 6 ---------- */
 $('to-delivery').onclick = () => show('delivery');
 document.querySelectorAll('.nei').forEach(b => { b.onclick = () => show('final'); });
-
-/* ---------- 7: the code lives only in the link (#g<hex><checksum>), never in this repo ---------- */
-function codeFromLink() {
-  const m = /^#g((?:[0-9a-f]{2})+)([0-9a-f]{2})$/.exec(location.hash);
-  if (!m) return null;
-  const bytes = Uint8Array.from(m[1].match(/../g), h => parseInt(h, 16));
-  if (bytes.reduce((a, b) => (a * 31 + b) % 251, 7) !== parseInt(m[2], 16)) return null;
-  return new TextDecoder().decode(bytes);
-}
-const code = codeFromLink();
-if (code) { $('code').textContent = code; $('has-code').hidden = false; $('no-code').hidden = true; }
-$('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(code); $('copy').textContent = 'Kopiert!'; }
-  catch (e) { getSelection().selectAllChildren($('code')); $('copy').textContent = 'Markert, kopier den nå'; }
-};
