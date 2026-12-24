@@ -39,7 +39,7 @@ const SONG = 'Syu5rA74u1Q';
 function playSong() {
   if (document.querySelector('#song iframe')) return;
   const f = document.createElement('iframe');
-  f.title = 'Background song';
+  f.title = 'Bakgrunnssang';
   f.allow = 'autoplay; encrypted-media';
   f.referrerPolicy = 'strict-origin-when-cross-origin';
   f.src = `https://www.youtube.com/embed/${SONG}?autoplay=1&playsinline=1&loop=1&playlist=${SONG}&enablejsapi=1&mute=${muted ? 1 : 0}&origin=${encodeURIComponent(location.origin)}`;
@@ -212,6 +212,6 @@ function codeFromLink() {
 const code = codeFromLink();
 if (code) { $('code').textContent = code; $('has-code').hidden = false; $('no-code').hidden = true; }
 $('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(code); $('copy').textContent = 'Copied!'; }
-  catch (e) { getSelection().selectAllChildren($('code')); $('copy').textContent = 'Selected, now copy it'; }
+  try { await navigator.clipboard.writeText(code); $('copy').textContent = 'Kopiert!'; }
+  catch (e) { getSelection().selectAllChildren($('code')); $('copy').textContent = 'Markert, kopier den nå'; }
 };

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0d2b22">
-<title>A present for you</title>
+<title>En gave til deg</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preload" as="image" href="adama.jpg">
 <link rel="preload" as="image" href="head.png">
@@ -18,37 +18,37 @@
 <main>
   <!-- 1: gift -->
   <section id="s-gift" class="screen active">
-    <button id="gift" class="gift" aria-label="Open the present">
+    <button id="gift" class="gift" aria-label="Åpne gaven">
       <span class="lid"><span class="bow"></span></span>
       <span class="box"></span>
-      <span class="tag" lang="no"><span><b>Til:</b> God gutten</span><span><b>Fra:</b> Snekker Andersen</span></span>
+      <span class="tag"><span><b>Til:</b> God gutten</span><span><b>Fra:</b> Snekker Andersen</span></span>
     </button>
   </section>
 
   <!-- 2: Adama -->
   <section id="s-adama" class="screen">
-    <h1>Did you think it was this easy?</h1>
-    <img class="adama" src="adama.jpg" alt="Adama Traoré staring at you, unimpressed">
-    <button class="btn late" id="to-game">Let me try again</button>
+    <h1 lang="en">Did you think it was this easy?</h1>
+    <img class="adama" src="adama.jpg" alt="Adama Traoré stirrer på deg, lite imponert">
+    <button class="btn late" id="to-game">La meg prøve igjen</button>
   </section>
 
   <!-- 3: game -->
   <section id="s-game" class="screen">
-    <canvas id="game" aria-label="Flappy Adama. Tap or press space to fly."></canvas>
-    <p id="game-hint">Tap to fly</p>
-    <button class="btn" id="to-pack" hidden>Continue</button>
+    <canvas id="game" aria-label="Flappy Adama. Trykk på skjermen eller mellomrom for å fly."></canvas>
+    <p id="game-hint">Trykk for å fly</p>
+    <button class="btn" id="to-pack" hidden>Fortsett</button>
   </section>
 
   <!-- 4: pack -->
   <section id="s-pack" class="screen">
     <div id="pack-intro">
-      <h1>I underestimated you young one. <span lang="no">Her er din faktiske gave:</span></h1>
-      <button id="pack" class="pack" aria-label="Open the pack">
+      <h1><span lang="en">I underestimated you young one.</span> Her er din faktiske gave:</h1>
+      <button id="pack" class="pack" aria-label="Åpne pakken">
         <span class="pack-top"></span>
         <span class="pack-star">★</span>
-        <span class="pack-name">ICON<br>PACK</span>
+        <span class="pack-name">IKON-<br>PAKKE</span>
       </button>
-      <p class="hint">Tap to open</p>
+      <p class="hint">Trykk for å åpne</p>
     </div>
     <div id="walkout" aria-live="polite">
       <div class="beams"></div>
@@ -76,42 +76,42 @@
           <div class="stats"><span><b>87</b> PAC</span><span><b>86</b> DRI</span><span><b>91</b> SHO</span><span><b>36</b> DEF</span><span><b>73</b> PAS</span><span><b>77</b> PHY</span></div>
         </div>
       </div>
-      <button class="btn" id="to-neida">Continue</button>
+      <button class="btn" id="to-neida">Fortsett</button>
     </div>
   </section>
 
   <!-- 5: neida -->
   <section id="s-neida" class="screen">
-    <h1 lang="no">Neida, her er din faktiske gave</h1>
-    <button class="btn late" id="to-delivery">Continue</button>
+    <h1>Neida, her er din faktiske gave</h1>
+    <button class="btn late" id="to-delivery">Fortsett</button>
   </section>
 
   <!-- 6: delivery -->
   <section id="s-delivery" class="screen">
-    <h1 lang="no">Ønsker du å betale for leveringskostnadene?</h1>
-    <p class="charity" lang="no">(Pengene går til <strong>fattige barn i Afrika)</strong></p>
-    <div class="row" lang="no"><button class="btn nei">Nei</button><button class="btn nei">Nei</button></div>
+    <h1>Ønsker du å betale for leveringskostnadene?</h1>
+    <p class="charity">(Pengene går til <strong>fattige barn i Afrika)</strong></p>
+    <div class="row"><button class="btn nei">Nei</button><button class="btn nei">Nei</button></div>
   </section>
 
   <!-- 7: the real gift -->
   <section id="s-final" class="screen">
-    <p class="big" lang="no">God jul Stuertvegen!</p>
+    <p class="big">God jul Stuertvegen!</p>
     <h1 class="game-title">EA FC 27</h1>
     <div id="has-code" hidden>
-      <p>Your code:</p>
+      <p>Koden din:</p>
       <output id="code"></output>
-      <button class="btn" id="copy">Copy code</button>
+      <button class="btn" id="copy">Kopier koden</button>
     </div>
-    <p id="no-code">Ask Snekker Andersen for your code.</p>
-    <p class="big" lang="no">Send meg melding når du har kommet hit. Vi sees snart</p>
-    <p class="small" lang="no">Fra: Snekker Andersen</p>
+    <p id="no-code">Spør Snekker Andersen om koden.</p>
+    <p class="big">Send meg melding når du har kommet hit. Vi sees snart</p>
+    <p class="small">Fra: Snekker Andersen</p>
     <div id="song"></div>
   </section>
 </main>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
-<button id="mute" aria-label="Mute sound" aria-pressed="false">🔊</button>
-<script src="app.js?v=2"></script>
+<button id="mute" aria-label="Slå av lyden" aria-pressed="false">🔊</button>
+<script src="app.js?v=3"></script>
 </body>
 </html>
