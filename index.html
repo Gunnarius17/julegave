@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preload" as="image" href="adama.jpg">
 <link rel="preload" as="image" href="head.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -18,11 +18,25 @@
 <main>
   <!-- 1: gift -->
   <section id="s-gift" class="screen active">
-    <button id="gift" class="gift" aria-label="Åpne gaven">
-      <span class="lid"><span class="bow"></span></span>
-      <span class="box"></span>
-      <span class="tag"><span><b>Til:</b> God gutten</span><span><b>Fra:</b> Snekker Andersen</span></span>
-    </button>
+    <div class="gift-wrap">
+      <button id="gift" class="gift" aria-label="Åpne gaven">
+        <span class="lid"><span class="bow"></span></span>
+        <span class="box"></span>
+      </button>
+      <button id="julekort" class="julekort" aria-label="Åpne julekortet"><span class="tree">🎄</span><span>God jul!</span></button>
+      <div id="tag" class="tag" hidden><span><b>Til:</b> God gutten</span><span><b>Fra:</b> Snekker Andersen</span></div>
+    </div>
+    <p id="gift-hint" class="hint" aria-live="polite">Åpne kortet først</p>
+    <div id="bigcard" class="bigcard" role="dialog" aria-label="Julekort" hidden>
+      <div class="bc">
+        <div class="bc-in">
+          <p><b>Til:</b><br>God gutten</p>
+          <p><b>Fra:</b><br>Snekker Andersen</p>
+          <button class="btn" id="close-card">Lukk kortet</button>
+        </div>
+        <div class="bc-front" aria-hidden="true"><span>🎄</span>God jul!</div>
+      </div>
+    </div>
   </section>
 
   <!-- 2: Adama -->
@@ -107,6 +121,6 @@
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
 <button id="mute" aria-label="Slå av lyden" aria-pressed="false">🔊</button>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

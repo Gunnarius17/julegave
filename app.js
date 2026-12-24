@@ -88,8 +88,33 @@ function confetti(n) {
 function flash() { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 
 /* ---------- 1 + 2: gift and Adama ---------- */
+let cardOpened = 0;
+$('julekort').onclick = () => {
+  $('bigcard').hidden = false; // pops out, then the front folds open
+  $('julekort').hidden = true;
+  tune([523, 659, 784], .1);
+};
+$('close-card').onclick = async () => {
+  if (cardOpened) return;
+  cardOpened = performance.now();
+  $('bigcard').classList.add('closing');
+  await wait(300);
+  $('bigcard').hidden = true;
+  $('tag').hidden = false;
+  $('gift').classList.add('ready');
+  $('gift-hint').textContent = 'Nå kan du åpne gaven';
+  beep(784, .15);
+};
 $('gift').onclick = async () => {
-  if ($('gift').classList.contains('open')) return;
+  if (!cardOpened) { // the card must be read first
+    const k = $('julekort');
+    k.classList.remove('no'); void k.offsetWidth; k.classList.add('no');
+    setTimeout(() => k.classList.remove('no'), 500);
+    beep(180, .15, 'square', 0, 120);
+    return;
+  }
+  if ($('gift').classList.contains('open') || performance.now() - cardOpened < 600) return; // ignore double taps
+  $('gift-hint').textContent = '';
   $('gift').classList.add('open');
   tune([392, 523, 659], .1);
   await wait(650);

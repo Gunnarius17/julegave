@@ -26,7 +26,9 @@ h1{font-size:clamp(28px,7vw,54px);line-height:1.12;max-width:16em;text-wrap:bala
 .late.show{visibility:visible;animation:in .4s}
 
 /* gift */
-.gift{position:relative;width:min(62vw,270px);aspect-ratio:1;margin-top:60px;animation:wiggle 2.4s infinite}
+.gift-wrap{position:relative;width:min(62vw,270px);aspect-ratio:1;margin-top:60px}
+.gift{position:absolute;inset:0;width:100%;height:100%}
+.gift.ready{animation:wiggle 2.4s infinite}
 .gift span{display:block}
 .box,.lid{position:absolute;background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),var(--red)}
 .box{inset:24% 4% 0;border-radius:4px 4px 10px 10px;box-shadow:inset 0 14px 14px -8px #0006,0 20px 40px #0007}
@@ -34,7 +36,27 @@ h1{font-size:clamp(28px,7vw,54px);line-height:1.12;max-width:16em;text-wrap:bala
 .bow::before,.bow::after{content:"";position:absolute;bottom:100%;width:27%;height:95%;border:12px solid var(--gold);border-radius:60% 40% 10% 60%}
 .bow::before{right:50%;transform:rotate(8deg)}
 .bow::after{left:50%;transform:scaleX(-1) rotate(8deg)}
-.gift .tag{position:absolute;z-index:3;left:50%;bottom:9%;width:max-content;transform:translateX(-50%) rotate(-4deg);background:var(--cream);color:#352419;padding:12px 18px;border-radius:6px;text-align:left;line-height:1.5;box-shadow:0 5px 12px #0006}
+.tag,.julekort{position:absolute;z-index:3;left:50%;background:var(--cream);color:#352419;border-radius:6px;box-shadow:0 5px 12px #0006}
+.tag{bottom:9%;width:max-content;transform:translateX(-50%) rotate(-4deg);padding:12px 18px;text-align:left;line-height:1.5;pointer-events:none;animation:unfold .45s ease-out}
+.tag span{display:block}
+.julekort{bottom:5%;width:104px;height:128px;margin-left:-52px;padding:8px;border:3px solid var(--gold);outline-offset:4px;font-weight:bold;line-height:1.2;transform:rotate(-4deg);animation:card-nudge 1.8s ease-in-out infinite}
+.julekort span{display:block}
+.julekort .tree{font-size:46px}
+.julekort.no{animation:shake .12s linear 4}
+.bigcard{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#000a;perspective:1400px;animation:fade .3s}
+.bc{position:relative;width:min(78vw,320px,60vh);aspect-ratio:.76;transform-style:preserve-3d;animation:pop .65s cubic-bezier(.2,1.4,.4,1)}
+.bc-in,.bc-front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;background:var(--cream);color:#352419;border:5px solid var(--gold);box-shadow:0 18px 50px #000a}
+.bc-in{gap:18px;font-size:26px;line-height:1.25}
+.bc-in .btn{font-size:18px}
+.bc-front{font-size:42px;font-weight:bold;transform-origin:left;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:open-front .9s .9s ease-in-out forwards}
+.bc-front span{font-size:120px;line-height:1.2}
+.bigcard.closing{animation:fade .3s reverse forwards}
+.bigcard.closing .bc{animation:none;transition:transform .3s;transform:translateY(16vh) scale(.3)}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:translateY(16vh) scale(.3) rotate(-4deg)}}
+@keyframes open-front{to{transform:rotateY(-180deg)}}
+@keyframes unfold{from{transform:translateX(-50%) rotate(-4deg) scaleX(.1)}}
+@keyframes card-nudge{50%{transform:rotate(3deg) scale(1.08)}}
 .gift.open{animation:none}
 .gift.open .lid{transform:translateY(-75vh) rotate(38deg);opacity:0}
 @keyframes wiggle{0%,60%,100%{transform:rotate(0)}66%,78%,90%{transform:rotate(-3deg)}72%,84%{transform:rotate(3deg)}}
@@ -95,5 +117,5 @@ h1{font-size:clamp(28px,7vw,54px);line-height:1.12;max-width:16em;text-wrap:bala
 .game-title{font:900 clamp(56px,min(17vw,9vh),130px)/1 Arial,sans-serif;color:var(--gold);letter-spacing:-.03em;text-shadow:0 5px 0 #8a5a10}
 #song iframe{display:block;width:200px;height:200px;border:0;border-radius:12px}
 
-@media (max-height:480px){.screen{gap:12px;padding:12px 60px}.adama{max-height:48vh}h1{font-size:26px}.gift{width:48vh}}
-@media (prefers-reduced-motion:reduce){.gift,.pack,.pack.rip,.beams,.heads img{animation:none}#flash.go{animation:none}}
+@media (max-height:480px){.screen{gap:12px;padding:12px 60px}.adama{max-height:48vh}h1{font-size:26px}.gift-wrap{width:44vh}.bc{width:auto;height:92vh}.bc-in{gap:8px;font-size:19px}.bc-front span{font-size:80px}}
+@media (prefers-reduced-motion:reduce){.bc-front{animation-duration:.01s}.gift.ready,.julekort,.tag,.bc,.pack,.pack.rip,.beams,.heads img{animation:none}#flash.go{animation:none}}
