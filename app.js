@@ -173,6 +173,15 @@ function startGame() {
 $('to-pack').onclick = () => show('pack');
 
 /* ---------- 4: pack opening ---------- */
+document.querySelectorAll('.heads').forEach(box => {
+  // [left %, top %, width px]
+  [[-4, 3, 120], [70, 9, 105], [-7, 41, 100], [80, 44, 115], [4, 76, 125], [66, 79, 110], [38, 88, 85]].forEach(([l, t, w], i) => {
+    const img = document.createElement('img');
+    img.src = 'head.png'; img.alt = '';
+    img.style.cssText = `left:${l}%;top:${t}%;width:${w}px;animation-delay:-${i * 1.3}s`;
+    box.append(img);
+  });
+});
 let packShown = 0;
 $('pack').onclick = async () => {
   const pack = $('pack');

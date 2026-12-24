@@ -54,7 +54,10 @@ h1{font-size:clamp(28px,7vw,54px);line-height:1.12;max-width:16em;text-wrap:bala
 .charity{font-size:19px}
 
 /* pack */
-#pack-intro{display:flex;flex-direction:column;align-items:center;gap:24px}
+.heads{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.heads img{position:absolute;opacity:.5;animation:bob 3.5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-14px) rotate(-14deg)}to{transform:translateY(14px) rotate(14deg)}}
+#pack-intro{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
 .pack{position:relative;width:min(48vw,200px,34vh);aspect-ratio:.68;border-radius:8px;color:#5a3d05;background:linear-gradient(115deg,#b98a25,#ffe9a6 35%,#d9a93b 55%,#fff1c0 75%,#b98a25);box-shadow:0 14px 45px #ffd76a66;animation:float 2.2s ease-in-out infinite}
 .pack span{display:block}
 .pack-top{position:absolute;inset:0 0 auto;height:11%;border-bottom:3px dashed #7a560f88}
@@ -81,13 +84,16 @@ h1{font-size:clamp(28px,7vw,54px);line-height:1.12;max-width:16em;text-wrap:bala
 .card-meta b{font-size:17cqw}
 .player{flex:1;min-width:0;height:94%}
 .card-name{font-weight:bold;font-size:11cqw;letter-spacing:.04em;line-height:1.5}
-.stats{display:grid;grid-template-columns:1fr 1fr;font-size:6.5cqw;line-height:1.35}
+.stats{display:grid;grid-template-columns:1fr 1fr;font-size:5.4cqw;line-height:1.6;white-space:nowrap}
 #to-neida{display:none;position:absolute;left:50%;bottom:max(6vh,24px);margin-left:-80px;width:160px}
 #to-neida.on{display:block}
 
 /* final */
-.game-title{font:900 clamp(56px,17vw,130px)/1 Arial,sans-serif;color:var(--gold);letter-spacing:-.03em;text-shadow:0 5px 0 #8a5a10}
+#s-final{justify-content:safe center;gap:16px}
+.cover{flex:none;height:max(210px,32vh);aspect-ratio:2/3;border-radius:10px;border:3px solid var(--cream);box-shadow:0 12px 36px #000a;animation:slam .5s cubic-bezier(.2,1.5,.4,1)}
+#s-final .big{flex:none;max-width:30em}
+.game-title{font:900 clamp(56px,min(17vw,9vh),130px)/1 Arial,sans-serif;color:var(--gold);letter-spacing:-.03em;text-shadow:0 5px 0 #8a5a10}
 #song iframe{display:block;width:200px;height:200px;border:0;border-radius:12px}
 
 @media (max-height:480px){.screen{gap:12px;padding:12px 60px}.adama{max-height:48vh}h1{font-size:26px}.gift{width:48vh}}
-@media (prefers-reduced-motion:reduce){.gift,.pack,.pack.rip,.beams{animation:none}#flash.go{animation:none}}
+@media (prefers-reduced-motion:reduce){.gift,.pack,.pack.rip,.beams,.heads img{animation:none}#flash.go{animation:none}}
